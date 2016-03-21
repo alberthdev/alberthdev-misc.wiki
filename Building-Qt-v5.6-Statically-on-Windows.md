@@ -20,6 +20,8 @@ Why this guide? Why not another random guide on the magical World Wide Web/Web 2
    * The directories do get dirty (and irreversibly dirty) when configuration is performed, hence why I ask to create duplicate copies to ensure that each build is isolated.
    * The Windows-specific configuration must be run first before the NASM one. For whatever reason, it doesn't work the other way around...
 
+As always, contributions are welcome (especially PRs)! Please contribute if you know how to fill in the rest!
+
 # Guide
 Building is as easy as 1, 2, 3! Except, of course, each step has sub-steps, just like college math problems...
 
