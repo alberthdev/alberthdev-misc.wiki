@@ -147,8 +147,10 @@ Building is as easy as 1, 2, 3! Except, of course, each step has sub-steps, just
      * Enter the `Qt56` directory, if you haven't already.
      * Create a new directory called `build_32`, and enter it:
        
-           md build_32
-           cd build_32
+       `md build_32`
+       
+       `cd build_32`
+       
      * Find `BuildQt.bat` and read it!
        * I'm specifying that we're using the open source LGPL license when building, and that I accept it. (Of course, you are the one accepting the license, so make sure you're fine with the LGPL before compiling!
          * Alternatively, if you're using the commercial version, modify the script do all of your licensing stuff.
@@ -197,8 +199,10 @@ Building is as easy as 1, 2, 3! Except, of course, each step has sub-steps, just
      * Enter the `Qt56` directory, if you haven't already.
      * Create a new directory called `build_64`, and enter it:
        
-           md build_64
-           cd build_64
+       `md build_64`
+       
+       `cd build_64`
+       
      * Find `BuildQtx64.bat` and read it!
        * I'm specifying that we're using the open source LGPL license when building, and that I accept it. (Of course, you are the one accepting the license, so make sure you're fine with the LGPL before compiling!
          * Alternatively, if you're using the commercial version, modify the script do all of your licensing stuff.
