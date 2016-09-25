@@ -1,4 +1,4 @@
-## Note that this guide is still WIP - I need to upload my scripts and patches! Stay tuned - if you watch/star the repo, once I push my update, the guide should be ready for use!
+## UPDATE: All scripts and patches should now be on the repo! If there are any comments/issues, please let me know! If you have any changes to the guide, scripts, or patches, feel free to create a pull request as well!
 
 # Introduction
 This guide provides instructions on how to build Qt v5.6. It's not too hard, but it's definitely cumbersome, with multiple people saying multiple things!
