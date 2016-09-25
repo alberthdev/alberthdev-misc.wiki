@@ -1,4 +1,4 @@
-## UPDATE: All scripts and patches should now be on the repo! If there are any comments/issues, please let me know! If you have any changes to the guide, scripts, or patches, feel free to create a pull request as well!
+### UPDATE: All scripts and patches should now be on the repo! If there are any comments/issues, please let me know! If you have any changes to the guide, scripts, or patches, feel free to create a pull request as well! Finally, a "Binaries" section has been added for those who don't feel like following these steps - right under Introduction!
 
 # Introduction
 This guide provides instructions on how to build Qt v5.6. It's not too hard, but it's definitely cumbersome, with multiple people saying multiple things!
@@ -21,6 +21,13 @@ Why this guide? Why not another random guide on the magical World Wide Web/Web 2
    * The Windows-specific configuration must be run first before the NASM one. For whatever reason, it doesn't work the other way around...
 
 As always, contributions are welcome (especially PRs)! Please contribute if you know how to fill in the rest!
+
+# Binaries
+If you don't feel like building, binaries are available here: https://mega.nz/#F!fRE3DRQD!OxJcmIciB4PKhQo-kU4-bg
+
+To install, simply extract everything to `C:\`. Everything will be generally available within `C:\Qt`. Note that you may need to setup your environment in order for building with the new Qt installation to work.
+
+These builds include OpenSSL v1.0.2e and have been built with MSVC 2015. Remember that MSVC 2015 built libraries are generally only compatible with MSVC 2015 - linking with other versions of the C Runtime Library (CRT) can cause problems!
 
 # Guide
 Building is as easy as 1, 2, 3! Except, of course, each step has sub-steps, just like college math problems...
