@@ -18,7 +18,11 @@ commands should work.
 
 The server requires root to execute. It's not the best in terms
 of security, but for a "rudimentary" server, it works for now.
-Users will always be jailed in their own accounts, so no worries!
+Users will always be jailed in their own accounts, so it's
+somewhat better. That said, we strongly recommend that you
+limit the list of people using your installation to those
+that you trust. You may opt to add a whitelist - see optional
+JupyterHub configuration below!
 
 Finally, you should know your hostname/IP that you would like to
 use for your JupyterHub. This will be important, so make sure it
@@ -181,6 +185,15 @@ as root!
     c.LocalGitHubOAuthenticator.oauth_callback_url = "https://HOST_OR_IP_HERE/hub/oauth_callback"
     c.LocalGitHubOAuthenticator.client_id = "YOUR_CLIENT_ID"
     c.LocalGitHubOAuthenticator.client_secret = "YOUR_CLIENT_SECRET"
+    
+    # Which GitHub user is an admin? Specify that here!
+    c.Authenticator.admin_users = { 'MY_GITHUB_USERNAME' }
+    
+    # OPTIONAL: Whitelist of which GitHub users can actually
+    # use this service. Users not listed here will not
+    # be allowed to access. This is much more secure, and
+    # is highly recommended if your installation is public.
+    c.Authenticator.whitelist = { 'MY_GITHUB_USERNAME', 'GOOD_GITHUB_USERNAME_1' }
     ```
     
     Replace the placeholder text with your actual information. The
@@ -267,6 +280,37 @@ as root!
 
 # Troubleshooting
 
+## ndenv not working
+### Symptoms
+Despite doing all of the instructions related to getting Node
+installed, you are still not able to use ndenv! You can run the
+command manually to init, but it does not automatically load
+for you!
+
+### Solution
+It's very likely that your `~/.bash_profile` isn't being loaded in
+the first place! Some distributions do not source this file when
+your shell is loaded.
+
+To test, add a temporary echo line to your `~/.bash_profile`:
+
+    echo "Hello, world"
+
+Save, and restart your shell. If you don't see the *Hello, world*
+message, that means that your `~/.bash_profile` isn't being loaded
+at all!
+
+Remove that echo line, and then try this:
+
+    echo ". ~/.bash_profile" >> ~/.bashrc
+
+This will add sourcing from `~/.bash_profile` to your bash shell
+initialization script. If you restart your shell now, loading
+should hopefully now work!
+
+(This issue also applies for those trying to get pyenv to work
+as well!)
+
 ## Proxy errors
 This error was probably the easiest (and the most annoying) to fix!
 
@@ -293,6 +337,7 @@ HH:NN:SS.mmm - error: [ConfigProxy] Proxy error:  Error: socket hang up
 Everything works (including user creation!), but it's not able to connect to
 the kernel, despite it starting successfully.
 
+### Solution
 When I was debugging this, I tried going to the port directly, e.g.
 http://my.ip.goes.here:8000/, and logging in. As it turns out, it worked!
 
