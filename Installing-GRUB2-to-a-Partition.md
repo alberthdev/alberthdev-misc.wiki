@@ -54,3 +54,6 @@ Again, you need to follow similar steps:
  3. Perform any GRUB2 installation or package upgrade. For direct installation, see above set of instructions.
  4. Run: `chattr +i /boot/grub/i386-pc/core.img`
  5. That's it! Now your partitioned GRUB2 install will work!
+
+# Reference
+The one place that got these steps right - [Arch Linux's wiki page](https://wiki.archlinux.org/index.php/GRUB#Install_to_partition_or_partitionless_disk)! This is pretty much a summary of that particular section of Arch's wiki, with some fluff.
