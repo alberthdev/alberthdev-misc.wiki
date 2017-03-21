@@ -1,4 +1,8 @@
-### UPDATE: All scripts and patches should now be on the repo! If there are any comments/issues, please let me know! If you have any changes to the guide, scripts, or patches, feel free to create a pull request as well! Finally, a "Binaries" section has been added for those who don't feel like following these steps - right under Introduction!
+### UPDATE #1: (9/25/16)
+All scripts and patches should now be on the repo! If there are any comments/issues, please let me know! If you have any changes to the guide, scripts, or patches, feel free to create a pull request as well! Finally, a "Binaries" section has been added for those who don't feel like following these steps - right under Introduction!
+
+### UPDATE #2: (3/21/17)
+Although these instructions may work for Qt v5.7, they do NOT work for Qt v5.8! With Qt v5.8, they have overhauled their configure tool to become more powerful and flexible! However, this means that a LOT of their configuration tooling and options have changed as a result. Qt v5.8 guide coming soon - thanks to [@davidm71](https://github.com/davidm71) for the report ([issue #4](https://github.com/alberthdev/alberthdev-misc/issues/4))!
 
 # Introduction
 This guide provides instructions on how to build Qt v5.6. It's not too hard, but it's definitely cumbersome, with multiple people saying multiple things!
