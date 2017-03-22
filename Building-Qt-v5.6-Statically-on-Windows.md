@@ -10,6 +10,35 @@ Random tidbit: MSVC Qt currently uses OpenSSL, which has an *awful* build proces
 ### UPDATE #4: (3/22/17)
 I tried to build Qt v5.8, but ended up crashing the MSVC compiler! Output below follows:
 ```
+Microsoft (R) Program Maintenance Utility Version 14.00.23506.0
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+        "C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\BIN\nmake.exe" -f Makefile.Release
+
+Microsoft (R) Program Maintenance Utility Version 14.00.23506.0
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+        cl -c -nologo -Zc:wchar_t -FS -Zc:strictStrings -Zc:throwingNew -O2  -MT -D_HAS_EXCEPTIONS=0 -GR -W3 -w34100 -w34189 -w44996 -w44456 -w44457 -w44458 -wd4577 -wd4467 -DUNICODE -DWIN32 -DQT_VERSION_STR="\"5.8.0\"" -DQT_VERSION_MAJOR=5 -DQT_VERSION_MINOR=8 -DQT_VERSION_PATCH=0 -DQT_BOOTSTRAPPED -DQT_NO_CAST_TO_ASCII -DQT_NO_FOREACH -DQT_NO_CAST_FROM_ASCII -DQT_BUILD_BOOTSTRAP_LIB -DQT_BUILDING_QT -D_CRT_SECURE_NO_WARNINGS -D_USE_MATH_DEFINES -DQT_ASCII_CAST_WARNINGS -DQT_MOC_COMPAT -DQT_USE_QSTRINGBUILDER -DQT_DEPRECATED_WARNINGS -DQT_DISABLE_DEPRECATED_BEFORE=0x040800 -DQT_NO_EXCEPTIONS -DQT_NO_DEBUG -DNDEBUG -IC:\Users\Win7x64\Documents\Qt58\qt-everywhere-opensource-src-5.8.0\qtbase\src\tools\bootstrap -I. -IC:\Users\Win7x64\Documents\Qt58\qt-everywhere-opensource-src-5.8.0\qtbase\src\3rdparty\zlib -IC:\Users\Win7x64\Documents\Qt58\qt-everywhere-opensource-src-5.8.0\qtbase\include -IC:\Users\Win7x64\Documents\Qt58\qt-everywhere-opensource-src-5.8.0\qtbase\include\QtCore -IC:\Users\Win7x64\Documents\Qt58\qt-everywhere-opensource-src-5.8.0\qtbase\include\QtCore\5.8.0 -IC:\Users\Win7x64\Documents\Qt58\qt-everywhere-opensource-src-5.8.0\qtbase\include\QtCore\5.8.0\QtCore -IC:\Users\Win7x64\Documents\Qt58\qt-everywhere-opensource-src-5.8.0\qtbase\include\QtXml -IC:\Users\Win7x64\Documents\Qt58\qt-everywhere-opensource-src-5.8.0\qtbase\include\QtXml\5.8.0 -IC:\Users\Win7x64\Documents\Qt58\qt-everywhere-opensource-src-5.8.0\qtbase\include\QtXml\5.8.0\QtXml -I..\..\..\include -I..\..\..\include\QtCore -IC:/Users/Win7x64/Documents/Qt58/Qt58Build32/qtbase/include/QtXml -Itmp -IC:\Users\Win7x64\Documents\Qt58\qt-everywhere-opensource-src-5.8.0\qtbase\mkspecs\win32-msvc2015  -Fo.obj\release\ @C:\Users\Win7x64\AppData\Local\Temp\nmD216.tmp
+qlogging.cpp
+C:\Users\Win7x64\Documents\Qt58\qt-everywhere-opensource-src-5.8.0\qtbase\src\corelib\global\qlogging.cpp : fatal error C1001: An internal error has occurred in the compiler.
+(compiler file 'f:\dd\vctools\compiler\utc\src\p2\main.c', line 246)
+ To work around this problem, try simplifying or changing the program near the locations listed above.
+Please choose the Technical Support command on the Visual C++
+ Help menu, or open the Technical Support help file for more information
+
+INTERNAL COMPILER ERROR in 'C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\BIN\cl.EXE'
+    Please choose the Technical Support command on the Visual C++
+    Help menu, or open the Technical Support help file for more information
+NMAKE : fatal error U1077: '"C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\BIN\cl.EXE"' : return code '0x1'
+Stop.
+NMAKE : fatal error U1077: '"C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\BIN\nmake.exe"' : return code '0x2'
+Stop.
+NMAKE : fatal error U1077: 'cd' : return code '0x2'
+Stop.
+NMAKE : fatal error U1077: 'cd' : return code '0x2'
+Stop.
+NMAKE : fatal error U1077: 'cd' : return code '0x2'
+Stop.
 ```
 
 This seems to be related to [this issue](http://stackoverflow.com/a/34890153/1094484), where VS2015 Update 1 caused some issues with building projects. At the time of writing, Update 3 was available, and upgrading to that seems to have fixed this problem!
