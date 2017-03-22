@@ -7,6 +7,13 @@ Although these instructions may work for Qt v5.7, they do NOT work for Qt v5.8! 
 ### UPDATE #3: (3/22/17)
 Random tidbit: MSVC Qt currently uses OpenSSL, which has an *awful* build process. LibreSSL has a much cleaner, secure codebase, and a much better build system to boot. However, it isn't able to build with Qt due to some missing APIs ([Qt bug](https://bugreports.qt.io/browse/QTBUG-46292)). LibreSSL [fixed this](https://github.com/libressl-portable/openbsd/commit/4f07e8b9030805d0b7bceb210837074e19a6cd63) recently ([relevant issue](https://github.com/libressl-portable/openbsd/issues/33#issuecomment-277527452)), and around 8/1 should have a new release out with this fix. Assuming everything works, I'll probably be switching to LibreSSL to embed from that point on...
 
+### UPDATE #4: (3/22/17)
+I tried to build Qt v5.8, but ended up crashing the MSVC compiler! Output below follows:
+```
+```
+
+This seems to be related to [this issue](http://stackoverflow.com/a/34890153/1094484), where VS2015 Update 1 caused some issues with building projects. At the time of writing, Update 3 was available, and upgrading to that seems to have fixed this problem!
+
 # Introduction
 This guide provides instructions on how to build Qt v5.6. It's not too hard, but it's definitely cumbersome, with multiple people saying multiple things!
 
