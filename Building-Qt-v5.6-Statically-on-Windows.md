@@ -4,6 +4,9 @@ All scripts and patches should now be on the repo! If there are any comments/iss
 ### UPDATE #2: (3/21/17)
 Although these instructions may work for Qt v5.7, they do NOT work for Qt v5.8! With Qt v5.8, they have overhauled their configure tool to become more powerful and flexible! However, this means that a LOT of their configuration tooling and options have changed as a result. Qt v5.8 guide coming soon - thanks to [@davidm71](https://github.com/davidm71) for the report ([issue #4](https://github.com/alberthdev/alberthdev-misc/issues/4))!
 
+## UPDATE #3: (3/22/17)
+Random tidbit: MSVC Qt currently uses OpenSSL, which has an *awful* build process. LibreSSL has a much cleaner, secure codebase, and a much better build system to boot. However, it isn't able to build with Qt due to some missing APIs ([Qt bug](https://bugreports.qt.io/browse/QTBUG-46292)). LibreSSL [fixed this](https://github.com/libressl-portable/openbsd/commit/4f07e8b9030805d0b7bceb210837074e19a6cd63) recently ([relevant issue](https://github.com/libressl-portable/openbsd/issues/33#issuecomment-277527452)), and around 8/1 should have a new release out with this fix. Assuming everything works, I'll probably be switching to LibreSSL to embed from that point on...
+
 # Introduction
 This guide provides instructions on how to build Qt v5.6. It's not too hard, but it's definitely cumbersome, with multiple people saying multiple things!
 
