@@ -1,6 +1,9 @@
 # Introduction
 FFMPEG is known to be a swiss knife for all things video related. Decoding, encoding, demuxing, remuxing, resizing, and anything else you can think of regarding video - FFMPEG does it! That said, there are times when you want FFMPEG to do something really simple instead of doing everything. This is the guide that will help you out with that goal!
 
+# Laziness
+If you don't feel like following this tutorial, simply grab the repo and run the [`my_tiny_ffmpeg.sh`](https://github.com/alberthdev/alberthdev-misc/blob/master/FFMPEG_Minimum_Build_Helper_Script/my_tiny_ffmpeg.sh) script inside the [`FFMPEG_Minimum_Build_Helper_Script`](https://github.com/alberthdev/alberthdev-misc/tree/master/FFMPEG_Minimum_Build_Helper_Script) directory to build everything from this tutorial!
+
 # Definition
 For this tutorial, our goal is to achieve the following:
 
