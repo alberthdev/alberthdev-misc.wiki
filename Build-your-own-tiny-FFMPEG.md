@@ -84,9 +84,11 @@ Steps are long, but depending on your computer build times may not be too bad. A
 
    Download FFMPEG from [here](http://ffmpeg.org/download.html), and then extract it to a separate working directory, e.g. `~/ffmpeg`.
 
-   Then, download my script from my repo ([here]()) and place it within your FFMPEG source directory, e.g. `~/ffmpeg/ffmpeg-3.2.4/`. Name the filename `get_autodetect_options.py`.
+   Then, download my script from my repo ([here](https://raw.githubusercontent.com/alberthdev/alberthdev-misc/master/FFMPEG_Minimum_Build_Helper_Script/get_autodetect_options.py)) and place it within your FFMPEG source directory, e.g. `~/ffmpeg/ffmpeg-3.2.4/`. Name the filename `get_autodetect_options.py`.
 
-   Run the following commands:
+   This script simply groks the `../configure --help` output, and searches for options marked with "autodetect". It then outputs `--disable-FEATURE` options to allow for easier disabling of all autodetected 3rd party library features, since they are not disabled with the given `--disable-all`. (FFMPEG's configure script will still autodetect and add 3rd party libraries if they are not manually disabled by hand, even after a `--disable-all`.)
+
+   Once the script is saved in the source directory, run the following commands within said directory:
        
        mkdir build
        cd build
@@ -96,7 +98,7 @@ Steps are long, but depending on your computer build times may not be too bad. A
    What do these options do? Breaking them down:
    
     * `--disable-all`: disable building everything - libraries and programs included.
-    * `python ../get_autodetect_options.py --opts` - script that automatically extracts the 3rd party autodetected library dependencies and creates `--disable-FEATURE` options to disable them. More details below.
+    * `python ../get_autodetect_options.py --opts` - script that automatically extracts the 3rd party autodetected library dependencies and creates `--disable-FEATURE` options to disable them. More details above.
     * `--enable-ffmpeg` - enable the FFMPEG program.
     * `--enable-small` - optimize for final binary size (not speed)
     * `--enable-avcodec` - enable building libavcodec (codec support)
