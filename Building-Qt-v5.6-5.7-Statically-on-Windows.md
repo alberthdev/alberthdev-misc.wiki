@@ -1,47 +1,4 @@
-### UPDATE #1: (9/25/16)
-All scripts and patches should now be on the repo! If there are any comments/issues, please let me know! If you have any changes to the guide, scripts, or patches, feel free to create a pull request as well! Finally, a "Binaries" section has been added for those who don't feel like following these steps - right under Introduction!
-
-### UPDATE #2: (3/21/17)
-Although these instructions may work for Qt v5.7, they do NOT work for Qt v5.8! With Qt v5.8, they have overhauled their configure tool to become more powerful and flexible! However, this means that a LOT of their configuration tooling and options have changed as a result. Qt v5.8 guide coming soon - thanks to [@davidm71](https://github.com/davidm71) for the report ([issue #4](https://github.com/alberthdev/alberthdev-misc/issues/4))!
-
-### UPDATE #3: (3/22/17)
-Random tidbit: MSVC Qt currently uses OpenSSL, which has an *awful* build process. LibreSSL has a much cleaner, secure codebase, and a much better build system to boot. However, it isn't able to build with Qt due to some missing APIs ([Qt bug](https://bugreports.qt.io/browse/QTBUG-46292)). LibreSSL [fixed this](https://github.com/libressl-portable/openbsd/commit/4f07e8b9030805d0b7bceb210837074e19a6cd63) recently ([relevant issue](https://github.com/libressl-portable/openbsd/issues/33#issuecomment-277527452)), and around 8/1 should have a new release out with this fix. Assuming everything works, I'll probably be switching to LibreSSL to embed from that point on...
-
-### UPDATE #4: (3/22/17)
-I tried to build Qt v5.8, but ended up crashing the MSVC compiler! Output below follows:
-```
-Microsoft (R) Program Maintenance Utility Version 14.00.23506.0
-Copyright (C) Microsoft Corporation.  All rights reserved.
-
-        "C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\BIN\nmake.exe" -f Makefile.Release
-
-Microsoft (R) Program Maintenance Utility Version 14.00.23506.0
-Copyright (C) Microsoft Corporation.  All rights reserved.
-
-        cl -c -nologo -Zc:wchar_t -FS -Zc:strictStrings -Zc:throwingNew -O2  -MT -D_HAS_EXCEPTIONS=0 -GR -W3 -w34100 -w34189 -w44996 -w44456 -w44457 -w44458 -wd4577 -wd4467 -DUNICODE -DWIN32 -DQT_VERSION_STR="\"5.8.0\"" -DQT_VERSION_MAJOR=5 -DQT_VERSION_MINOR=8 -DQT_VERSION_PATCH=0 -DQT_BOOTSTRAPPED -DQT_NO_CAST_TO_ASCII -DQT_NO_FOREACH -DQT_NO_CAST_FROM_ASCII -DQT_BUILD_BOOTSTRAP_LIB -DQT_BUILDING_QT -D_CRT_SECURE_NO_WARNINGS -D_USE_MATH_DEFINES -DQT_ASCII_CAST_WARNINGS -DQT_MOC_COMPAT -DQT_USE_QSTRINGBUILDER -DQT_DEPRECATED_WARNINGS -DQT_DISABLE_DEPRECATED_BEFORE=0x040800 -DQT_NO_EXCEPTIONS -DQT_NO_DEBUG -DNDEBUG -IC:\Users\Win7x64\Documents\Qt58\qt-everywhere-opensource-src-5.8.0\qtbase\src\tools\bootstrap -I. -IC:\Users\Win7x64\Documents\Qt58\qt-everywhere-opensource-src-5.8.0\qtbase\src\3rdparty\zlib -IC:\Users\Win7x64\Documents\Qt58\qt-everywhere-opensource-src-5.8.0\qtbase\include -IC:\Users\Win7x64\Documents\Qt58\qt-everywhere-opensource-src-5.8.0\qtbase\include\QtCore -IC:\Users\Win7x64\Documents\Qt58\qt-everywhere-opensource-src-5.8.0\qtbase\include\QtCore\5.8.0 -IC:\Users\Win7x64\Documents\Qt58\qt-everywhere-opensource-src-5.8.0\qtbase\include\QtCore\5.8.0\QtCore -IC:\Users\Win7x64\Documents\Qt58\qt-everywhere-opensource-src-5.8.0\qtbase\include\QtXml -IC:\Users\Win7x64\Documents\Qt58\qt-everywhere-opensource-src-5.8.0\qtbase\include\QtXml\5.8.0 -IC:\Users\Win7x64\Documents\Qt58\qt-everywhere-opensource-src-5.8.0\qtbase\include\QtXml\5.8.0\QtXml -I..\..\..\include -I..\..\..\include\QtCore -IC:/Users/Win7x64/Documents/Qt58/Qt58Build32/qtbase/include/QtXml -Itmp -IC:\Users\Win7x64\Documents\Qt58\qt-everywhere-opensource-src-5.8.0\qtbase\mkspecs\win32-msvc2015  -Fo.obj\release\ @C:\Users\Win7x64\AppData\Local\Temp\nmD216.tmp
-qlogging.cpp
-C:\Users\Win7x64\Documents\Qt58\qt-everywhere-opensource-src-5.8.0\qtbase\src\corelib\global\qlogging.cpp : fatal error C1001: An internal error has occurred in the compiler.
-(compiler file 'f:\dd\vctools\compiler\utc\src\p2\main.c', line 246)
- To work around this problem, try simplifying or changing the program near the locations listed above.
-Please choose the Technical Support command on the Visual C++
- Help menu, or open the Technical Support help file for more information
-
-INTERNAL COMPILER ERROR in 'C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\BIN\cl.EXE'
-    Please choose the Technical Support command on the Visual C++
-    Help menu, or open the Technical Support help file for more information
-NMAKE : fatal error U1077: '"C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\BIN\cl.EXE"' : return code '0x1'
-Stop.
-NMAKE : fatal error U1077: '"C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\BIN\nmake.exe"' : return code '0x2'
-Stop.
-NMAKE : fatal error U1077: 'cd' : return code '0x2'
-Stop.
-NMAKE : fatal error U1077: 'cd' : return code '0x2'
-Stop.
-NMAKE : fatal error U1077: 'cd' : return code '0x2'
-Stop.
-```
-
-This seems to be related to [this issue](http://stackoverflow.com/a/34890153/1094484), where VS2015 Update 1 caused some issues with building projects. At the time of writing, Update 3 was available, and upgrading to that seems to have fixed this problem!
+### [➡ Updates + Additional Notes (last update: 3/22/17)](#Updates)
 
 # Introduction
 This guide provides instructions on how to build Qt v5.6. It's not too hard, but it's definitely cumbersome, with multiple people saying multiple things!
@@ -290,3 +247,51 @@ Building is as easy as 1, 2, 3! Except, of course, each step has sub-steps, just
          * Again, let me know if the first install is enough!
      * You did it! Note that unlike the regular Qt install, everything is layered in the prefix directory, e.g. `C:\Qt\Qt5.6.0x64-static\bin\qmake` instead of the subdirectories in the regular install. Make sure to take a note of that!
        * Again, if you have a way to structure this like Qt does, let me know!
+
+# Updates
+The following are update notes for this guide - please read them if you can, since they may solve your problem!
+
+### UPDATE #1: (9/25/16)
+All scripts and patches should now be on the repo! If there are any comments/issues, please let me know! If you have any changes to the guide, scripts, or patches, feel free to create a pull request as well! Finally, a "Binaries" section has been added for those who don't feel like following these steps - right under Introduction!
+
+### UPDATE #2: (3/21/17)
+Although these instructions may work for Qt v5.7, they do NOT work for Qt v5.8! With Qt v5.8, they have overhauled their configure tool to become more powerful and flexible! However, this means that a LOT of their configuration tooling and options have changed as a result. Qt v5.8 guide coming soon - thanks to [@davidm71](https://github.com/davidm71) for the report ([issue #4](https://github.com/alberthdev/alberthdev-misc/issues/4))!
+
+### UPDATE #3: (3/22/17)
+Random tidbit: MSVC Qt currently uses OpenSSL, which has an *awful* build process. LibreSSL has a much cleaner, secure codebase, and a much better build system to boot. However, it isn't able to build with Qt due to some missing APIs ([Qt bug](https://bugreports.qt.io/browse/QTBUG-46292)). LibreSSL [fixed this](https://github.com/libressl-portable/openbsd/commit/4f07e8b9030805d0b7bceb210837074e19a6cd63) recently ([relevant issue](https://github.com/libressl-portable/openbsd/issues/33#issuecomment-277527452)), and around 8/1 should have a new release out with this fix. Assuming everything works, I'll probably be switching to LibreSSL to embed from that point on...
+
+### UPDATE #4: (3/22/17)
+I tried to build Qt v5.8, but ended up crashing the MSVC compiler! Output below follows:
+```
+Microsoft (R) Program Maintenance Utility Version 14.00.23506.0
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+        "C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\BIN\nmake.exe" -f Makefile.Release
+
+Microsoft (R) Program Maintenance Utility Version 14.00.23506.0
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+        cl -c -nologo -Zc:wchar_t -FS -Zc:strictStrings -Zc:throwingNew -O2  -MT -D_HAS_EXCEPTIONS=0 -GR -W3 -w34100 -w34189 -w44996 -w44456 -w44457 -w44458 -wd4577 -wd4467 -DUNICODE -DWIN32 -DQT_VERSION_STR="\"5.8.0\"" -DQT_VERSION_MAJOR=5 -DQT_VERSION_MINOR=8 -DQT_VERSION_PATCH=0 -DQT_BOOTSTRAPPED -DQT_NO_CAST_TO_ASCII -DQT_NO_FOREACH -DQT_NO_CAST_FROM_ASCII -DQT_BUILD_BOOTSTRAP_LIB -DQT_BUILDING_QT -D_CRT_SECURE_NO_WARNINGS -D_USE_MATH_DEFINES -DQT_ASCII_CAST_WARNINGS -DQT_MOC_COMPAT -DQT_USE_QSTRINGBUILDER -DQT_DEPRECATED_WARNINGS -DQT_DISABLE_DEPRECATED_BEFORE=0x040800 -DQT_NO_EXCEPTIONS -DQT_NO_DEBUG -DNDEBUG -IC:\Users\Win7x64\Documents\Qt58\qt-everywhere-opensource-src-5.8.0\qtbase\src\tools\bootstrap -I. -IC:\Users\Win7x64\Documents\Qt58\qt-everywhere-opensource-src-5.8.0\qtbase\src\3rdparty\zlib -IC:\Users\Win7x64\Documents\Qt58\qt-everywhere-opensource-src-5.8.0\qtbase\include -IC:\Users\Win7x64\Documents\Qt58\qt-everywhere-opensource-src-5.8.0\qtbase\include\QtCore -IC:\Users\Win7x64\Documents\Qt58\qt-everywhere-opensource-src-5.8.0\qtbase\include\QtCore\5.8.0 -IC:\Users\Win7x64\Documents\Qt58\qt-everywhere-opensource-src-5.8.0\qtbase\include\QtCore\5.8.0\QtCore -IC:\Users\Win7x64\Documents\Qt58\qt-everywhere-opensource-src-5.8.0\qtbase\include\QtXml -IC:\Users\Win7x64\Documents\Qt58\qt-everywhere-opensource-src-5.8.0\qtbase\include\QtXml\5.8.0 -IC:\Users\Win7x64\Documents\Qt58\qt-everywhere-opensource-src-5.8.0\qtbase\include\QtXml\5.8.0\QtXml -I..\..\..\include -I..\..\..\include\QtCore -IC:/Users/Win7x64/Documents/Qt58/Qt58Build32/qtbase/include/QtXml -Itmp -IC:\Users\Win7x64\Documents\Qt58\qt-everywhere-opensource-src-5.8.0\qtbase\mkspecs\win32-msvc2015  -Fo.obj\release\ @C:\Users\Win7x64\AppData\Local\Temp\nmD216.tmp
+qlogging.cpp
+C:\Users\Win7x64\Documents\Qt58\qt-everywhere-opensource-src-5.8.0\qtbase\src\corelib\global\qlogging.cpp : fatal error C1001: An internal error has occurred in the compiler.
+(compiler file 'f:\dd\vctools\compiler\utc\src\p2\main.c', line 246)
+ To work around this problem, try simplifying or changing the program near the locations listed above.
+Please choose the Technical Support command on the Visual C++
+ Help menu, or open the Technical Support help file for more information
+
+INTERNAL COMPILER ERROR in 'C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\BIN\cl.EXE'
+    Please choose the Technical Support command on the Visual C++
+    Help menu, or open the Technical Support help file for more information
+NMAKE : fatal error U1077: '"C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\BIN\cl.EXE"' : return code '0x1'
+Stop.
+NMAKE : fatal error U1077: '"C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\BIN\nmake.exe"' : return code '0x2'
+Stop.
+NMAKE : fatal error U1077: 'cd' : return code '0x2'
+Stop.
+NMAKE : fatal error U1077: 'cd' : return code '0x2'
+Stop.
+NMAKE : fatal error U1077: 'cd' : return code '0x2'
+Stop.
+```
+
+This seems to be related to [this issue](http://stackoverflow.com/a/34890153/1094484), where VS2015 Update 1 caused some issues with building projects. At the time of writing, Update 3 was available, and upgrading to that seems to have fixed this problem!
